@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fantasy Lab Final — Architecture Visualizer</title>
+  <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-auto{pointer-events:auto}.static{position:static}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.top-0{top:0}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.ml-1{margin-left:.25rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-2{height:.5rem}.h-4{height:1rem}.h-6{height:1.5rem}.h-\[500px\]{height:500px}.h-\[520px\]{height:520px}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-2{width:.5rem}.w-6{width:1.5rem}.w-\[14\.29\%\]{width:14.29%}.w-full{width:100%}.flex-1{flex:1 1 0%}@keyframes ping{75%,to{transform:scale(2);opacity:0}}.animate-ping{animation:ping 1s cubic-bezier(0,0,.2,1) infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0{gap:0}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.space-x-1\.5>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(.375rem*var(--tw-space-x-reverse));margin-left:calc(.375rem*(1 - var(--tw-space-x-reverse)))}.space-x-3>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(.75rem*var(--tw-space-x-reverse));margin-left:calc(.75rem*(1 - var(--tw-space-x-reverse)))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.whitespace-pre{white-space:pre}.rounded{border-radius:.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-cyan-500\/20{border-color:rgba(6,182,212,.2)}.border-cyan-700\/60{border-color:rgba(14,116,144,.6)}.border-cyan-800\/50{border-color:rgba(21,94,117,.5)}.border-slate-700\/40{border-color:rgba(51,65,85,.4)}.border-slate-700\/60{border-color:rgba(51,65,85,.6)}.border-slate-700\/80{border-color:rgba(51,65,85,.8)}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1))}.border-slate-800\/80{border-color:rgba(30,41,59,.8)}.bg-\[\#05070d\]{--tw-bg-opacity:1;background-color:rgb(5 7 13/var(--tw-bg-opacity,1))}.bg-\[\#07090e\]{--tw-bg-opacity:1;background-color:rgb(7 9 14/var(--tw-bg-opacity,1))}.bg-\[\#0a0d17\]\/95{background-color:rgba(10,13,23,.95)}.bg-\[\#0c101b\]\/90{background-color:rgba(12,16,27,.9)}.bg-\[\#0d1220\]{--tw-bg-opacity:1;background-color:rgb(13 18 32/var(--tw-bg-opacity,1))}.bg-cyan-400{--tw-bg-opacity:1;background-color:rgb(34 211 238/var(--tw-bg-opacity,1))}.bg-cyan-500{--tw-bg-opacity:1;background-color:rgb(6 182 212/var(--tw-bg-opacity,1))}.bg-cyan-950\/60{background-color:rgba(8,51,68,.6)}.bg-cyan-950\/80{background-color:rgba(8,51,68,.8)}.bg-slate-800\/90{background-color:rgba(30,41,59,.9)}.bg-slate-900\/90{background-color:rgba(15,23,42,.9)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-cyan-500{--tw-gradient-from:#06b6d4 var(--tw-gradient-from-position);--tw-gradient-to:rgba(6,182,212,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-emerald-500{--tw-gradient-from:#10b981 var(--tw-gradient-from-position);--tw-gradient-to:rgba(16,185,129,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-emerald-400{--tw-gradient-to:rgba(52,211,153,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#34d399 var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-blue-600{--tw-gradient-to:#2563eb var(--tw-gradient-to-position)}.to-indigo-500{--tw-gradient-to:#6366f1 var(--tw-gradient-to-position)}.to-teal-500{--tw-gradient-to:#14b8a6 var(--tw-gradient-to-position)}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.text-\[10px\]{font-size:10px}.text-\[11\.5px\]{font-size:11.5px}.text-\[11px\]{font-size:11px}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.text-cyan-200\/90{color:rgba(165,243,252,.9)}.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249/var(--tw-text-opacity,1))}.text-cyan-400{--tw-text-opacity:1;color:rgb(34 211 238/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.opacity-75{opacity:.75}.shadow-\[0_-4px_20px_rgba\(0\2c 0\2c 0\2c 0\.4\)\]{--tw-shadow:0 -4px 20px rgba(0,0,0,.4);--tw-shadow-colored:0 -4px 20px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_10px_rgba\(6\2c 182\2c 212\2c 0\.5\)\]{--tw-shadow:0 0 10px rgba(6,182,212,.5);--tw-shadow-colored:0 0 10px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_12px_rgba\(16\2c 185\2c 129\2c 0\.4\)\]{--tw-shadow:0 0 12px rgba(16,185,129,.4);--tw-shadow-colored:0 0 12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_15px_rgba\(6\2c 182\2c 212\2c 0\.7\)\]{--tw-shadow:0 0 15px rgba(6,182,212,.7);--tw-shadow-colored:0 0 15px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_8px_rgba\(6\2c 182\2c 212\2c 0\.3\)\]{--tw-shadow:0 0 8px rgba(6,182,212,.3);--tw-shadow-colored:0 0 8px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_8px_rgba\(6\2c 182\2c 212\2c 0\.8\)\]{--tw-shadow:0 0 8px rgba(6,182,212,.8);--tw-shadow-colored:0 0 8px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_4px_20px_rgba\(0\2c 0\2c 0\2c 0\.5\)\]{--tw-shadow:0 4px 20px rgba(0,0,0,.5);--tw-shadow-colored:0 4px 20px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_8px_25px_rgba\(0\2c 0\2c 0\2c 0\.6\)\]{--tw-shadow:0 8px 25px rgba(0,0,0,.6);--tw-shadow-colored:0 8px 25px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[inset_0_0_20px_rgba\(0\2c 0\2c 0\2c 0\.85\)\]{--tw-shadow:inset 0 0 20px rgba(0,0,0,.85);--tw-shadow-colored:inset 0 0 20px var(--tw-shadow-color)}.shadow-\[inset_0_0_20px_rgba\(0\2c 0\2c 0\2c 0\.85\)\],.shadow-inner{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgba(0,0,0,.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline{outline-style:solid}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:brightness-110:hover{--tw-brightness:brightness(1.1);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}@media (min-width:1024px){.lg\:col-span-4{grid-column:span 4/span 4}.lg\:col-span-8{grid-column:span 8/span 8}.lg\:h-\[calc\(100vh-65px\)\]{height:calc(100vh - 65px)}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:border-b-0{border-bottom-width:0}.lg\:border-r{border-right-width:1px}}</style>
+  <style>
+    body {
+      background-color: #07090e;
+      color: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+    .code-font {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+    .bg-grid {
+      background-size: 28px 28px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: #0c0f17; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+    header{justify-content:space-between!important;min-height:64px;gap:18px}.page-title strong{display:block;font-size:14px;color:#f1f5f9}.page-title span{display:block;font-size:11px;color:#94a3b8;margin-top:3px}
+    #viewFlow{grid-template-columns:minmax(0,1fr) 4px minmax(0,var(--details-width,370px));height:calc(100vh - 64px);min-height:0;flex:none}
+    #viewFlow>section{grid-column:auto;height:100%;min-height:0;overflow:hidden}#viewFlow>aside{min-width:0;grid-column:auto;height:100%;min-height:0}
+    .step-banner{padding:14px 18px 0;flex-shrink:0}.step-banner>div{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+    .map-scroll{position:relative;flex:1;min-height:0;overflow:auto;padding:12px 18px 20px}#architectureMap{display:block;width:100%;min-width:0;height:auto;aspect-ratio:1280/688}
+    .map-node{cursor:pointer;outline:none}.map-node:hover .card,.map-node:focus-visible .card{stroke:#f1f5f9;stroke-width:2}.map-node[aria-pressed=true] .card{stroke:var(--node-color);stroke-width:2.5;filter:drop-shadow(0 0 7px #38bdf822)}.map-node[aria-pressed=true] .node-title{fill:white}.map-node text{pointer-events:none}.map-edge{fill:none;stroke:#536b86;stroke-width:1.6}.map-edge.active{stroke:var(--edge-color);stroke-width:2.7}.edge-label{font:11px 'Segoe UI',sans-serif;fill:#adbed1;paint-order:stroke;stroke:#0b111d;stroke-width:6px;stroke-linejoin:round}.map-caption{font:12px 'Segoe UI',sans-serif;fill:#94a3b8}.map-node .node-title{font:600 15px 'Segoe UI',sans-serif;fill:#e2e8f0}.map-node .node-sub{font:12px 'Segoe UI',sans-serif;fill:#aabbd0}.map-node .node-file{font:10px Consolas,monospace;fill:#8aa5c4}
+    .request-route{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:14px 18px 0;font-size:11px;color:#8094ac}.request-route span{padding:5px 8px;border:1px solid #28394e;border-radius:6px}.request-route span[aria-current=step]{background:#163834;color:#a7f3d0;border-color:#438e80}.request-route b{font-weight:400;color:#607b98}
+    .trace-direction{color:#6ee7b7;font-size:11px;font-weight:600;margin-bottom:10px}.map-edge.return{stroke:#648b88}.map-edge.active{stroke:var(--edge-color)}
+    .trace-description{padding:16px;border-bottom:1px solid #1e293b;background:#101827}.trace-description h2{font-size:16px;line-height:1.4;color:#f8fafc;margin:0 0 9px}.trace-description p{font-size:12px;line-height:1.7;color:#b0c2d8;margin:0}.trace-description .rule{margin-top:10px;color:#7dd3fc;font-size:11px}.inspector-heading{flex-wrap:wrap;gap:10px}#componentLabel{white-space:normal}button:focus-visible{outline:2px solid #67e8f9;outline-offset:3px}
+    @media(max-width:1100px){#viewFlow{grid-template-columns:minmax(0,1fr) 4px minmax(0,var(--details-width,310px))}.page-title span{font-size:10px}.map-scroll{justify-content:flex-start}#architectureMap{min-width:760px}}
+    @media(max-width:850px){#viewFlow{display:flex;flex-direction:column;height:auto}#viewFlow>section{height:auto;min-height:620px}#viewFlow>aside{height:650px}.map-scroll{height:620px;min-height:620px;flex:none;padding:12px}#architectureMap{min-width:1000px;height:auto}.page-title strong{font-size:12px}.page-title span{display:none}header{padding:10px!important}.step-banner{padding:14px}.trace-description h2{font-size:15px}}
+    .panel-divider{position:relative;z-index:35;display:flex;align-items:center;justify-content:center;cursor:col-resize;touch-action:none;background:#101827;border-left:1px solid #26384e;border-right:1px solid #26384e;outline:none}.panel-divider:before{content:'';height:56px;width:2px;border-radius:2px;background:#607c98}.panel-divider:hover,.panel-divider:focus-visible{background:#183337}.panel-divider:hover:before,.panel-divider:focus-visible:before{background:#6ee7b7}.panel-divider span{display:none}.panel-divider:focus-visible{box-shadow:inset 0 0 0 2px #67e8f9}.resizing,.resizing *{cursor:col-resize!important;user-select:none!important}.panel-expand{font-size:11px;color:#a7f3d0;background:#183534;border:1px solid #365e5c;border-radius:6px;padding:5px 9px;white-space:nowrap}.panel-expand:hover{background:#244d47}#detailsHeader{flex-wrap:wrap;gap:10px;flex-shrink:0}#detailsHeader>div:first-child{min-width:0;flex-wrap:wrap}#payloadViewSwitcher{margin-left:auto}.trace-description{flex-shrink:0}#detailsPanel>.p-3\.5{min-height:0}
+    @media(max-width:850px){.panel-divider{display:none}#viewFlow.details-focus>#detailsPanel{position:fixed;inset:64px 0 0;height:calc(100dvh - 64px);z-index:45;background:#0a0d17}}
+    @media(prefers-reduced-motion:reduce){#trace-packet{display:none}}
+    .request-route,#detailsPanel>.p-3\.5,#payloadViewSwitcher,#expandDetails{display:none!important}.trace-direction{display:none}.trace-description{border-bottom:0;flex:1}.trace-description h2{font-size:22px}.trace-description p{font-size:16px;line-height:1.65}.trace-description .rule{font-size:14px}
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#07090e] text-slate-200">
+
+  <!-- Top Navigation Bar -->
+  <header class="border-b border-slate-800/80 bg-[#0c101b]/90 backdrop-blur-md px-5 py-2 flex items-center justify-center sticky top-0 z-50 shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
+    <div class="page-title"><strong>Fantasy Lab Final</strong><span>Application architecture</span></div>
+    <!-- Center Playback Controls -->
+    <div class="flex items-center gap-2">
+      <div class="bg-slate-900/90 px-1.5 py-1 rounded-xl border border-slate-800 flex items-center space-x-1.5 shadow-inner">
+        <button id="btnPlay" class="px-3.5 py-1 rounded-lg text-xs font-bold bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 hover:brightness-110 transition flex items-center gap-1.5 shadow-[0_0_12px_rgba(16,185,129,0.4)]">
+          <span id="playIcon">▶</span>
+          <span id="playText">Play</span>
+        </button>
+        <button id="btnPrev" class="px-2.5 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition" title="Previous Step" aria-label="Previous step">◀</button>
+        <button id="btnNext" class="px-2.5 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition" title="Next Step" aria-label="Next step">▶</button>
+        <button id="btnReset" class="px-2.5 py-1 rounded-lg text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition" title="Reset Trace" aria-label="Reset trace">↺</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Pipeline Visualizer + Live What's happening -->
+  <div id="viewFlow" class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-0 overflow-hidden">
+
+    <!-- Left: Canvas Area (8 cols) -->
+    <section class="lg:col-span-8 flex flex-col relative h-[500px] lg:h-[calc(100vh-65px)] border-b lg:border-b-0 lg:border-r border-slate-800/80 bg-[#07090e] bg-grid select-none">
+
+      <!-- Current Step Banner -->
+      <div class="step-banner">
+        <div class="bg-slate-900/90 backdrop-blur-md px-3.5 py-2.5 rounded-xl border border-slate-700/80 shadow-[0_8px_25px_rgba(0,0,0,0.6)] flex items-center space-x-3 pointer-events-auto">
+          <span id="stepNumberBadge" class="w-6 h-6 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 text-slate-950 text-xs font-black flex items-center justify-center shadow-[0_0_10px_rgba(6,182,212,0.5)]">1</span>
+          <div>
+            <div id="stepPhaseTitle" class="text-[10px] font-bold uppercase tracking-wider text-cyan-400">Step 1 of 8</div>
+            <div id="stepActionTitle" class="text-xs font-bold text-white tracking-tight">Open Fantasy Lab</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Canvas -->
+      <div class="request-route" aria-label="Walkthrough steps"><span>Open Fantasy Lab</span><b>&rarr;</b><span>Bring in your league</span><b>&rarr;</b><span>Save it to your library</span><b>&rarr;</b><span>Check the key</span><b>&rarr;</b><span>Save the league</span><b>&rarr;</b><span>Check the saved leagues</span><b>&rarr;</b><span>Email the result</span><b>&rarr;</b><span>Watch it all</span></div><div class="map-scroll"><svg id="architectureMap" viewBox="0 47 1280 688" role="group" aria-label="Application topology. Select a component to inspect its trace step."></svg></div>
+
+      <!-- Bottom Interactive Progress Scrubber -->
+      <div class="p-3 bg-[#0a0d17]/95 border-t border-slate-800/80 backdrop-blur-md flex flex-col gap-2 z-20 shadow-[0_-4px_20px_rgba(0,0,0,0.4)]">
+        <div class="flex items-center justify-between text-xs text-slate-400 px-1">
+          <span class="flex items-center gap-2">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
+            </span>
+            <span class="text-[11px] font-semibold text-slate-300">Walkthrough</span>
+          </span>
+          <span id="stepCounterText" class="code-font text-[11px] text-cyan-300 font-bold bg-cyan-950/60 px-2 py-0.5 rounded border border-cyan-800/50">Step 1 of 8</span>
+        </div>
+
+        <!-- Clean Interactive Slider Track -->
+        <div class="relative w-full flex items-center h-4 cursor-pointer" id="progressTrackArea" role="slider" tabindex="0" aria-label="Walkthrough step" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1" title="Click or drag to jump to any step">
+          <div class="w-full h-2 bg-slate-800/90 rounded-full overflow-hidden shadow-inner relative border border-slate-700/40">
+            <div id="progressFill" class="h-full bg-gradient-to-r from-cyan-500 via-emerald-400 to-indigo-500 transition-all duration-300 shadow-[0_0_15px_rgba(6,182,212,0.7)]"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="panelDivider" class="panel-divider" role="separator" tabindex="0" aria-label="Resize details panel" aria-orientation="vertical" aria-controls="detailsPanel" aria-valuemin="310" aria-valuemax="1000" aria-valuenow="370" title="Drag to resize · click to expand or restore details"><span aria-hidden="true">‹</span></div>
+    <!-- Right: Clean Live What's happening (4 cols) -->
+    <aside id="detailsPanel" class="lg:col-span-4 flex flex-col h-[520px] lg:h-[calc(100vh-65px)] bg-[#0a0d17]/95 border-slate-800 overflow-hidden">
+
+      <!-- Right Pane Header -->
+      <div id="detailsHeader" class="px-4 py-3 border-b border-slate-800/80 bg-[#0d1220] flex items-center justify-between sticky top-0 z-30 shadow-md">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(6,182,212,0.8)] animate-pulse"></span>
+          <span class="text-xs font-bold text-white uppercase tracking-wider">What's happening</span>
+          <span id="componentLabel" class="text-[10px] text-slate-400 code-font bg-slate-800/90 px-2 py-0.5 rounded border border-slate-700/60 ml-1">Client ➔ Azure</span>
+        </div>
+        <button id="expandDetails" class="panel-expand" aria-expanded="false" aria-controls="detailsPanel" title="Expand details panel">Expand ↗</button><div id="payloadViewSwitcher" class="flex items-center gap-1.5">
+          <span id="payloadFormatBadge" class="text-[10px] code-font px-2.5 py-0.5 rounded-full bg-cyan-950/80 text-cyan-300 border border-cyan-700/60 font-semibold shadow-[0_0_8px_rgba(6,182,212,0.3)]">HTTP Request</span>
+        </div>
+      </div>
+
+      <div class="trace-description" aria-live="polite"><div id="traceDirection" class="trace-direction"></div><h2 id="traceTitle"></h2><p id="traceSummary"></p><p class="rule" id="traceRule"></p></div>
+      <!-- Full-Height Live Code/JSON Box -->
+      <div class="p-3.5 flex-1 flex flex-col overflow-hidden">
+        <div class="flex-1 rounded-xl border border-cyan-500/20 bg-[#05070d] p-3.5 text-xs code-font text-slate-200 overflow-x-auto overflow-y-auto shadow-[inset_0_0_20px_rgba(0,0,0,0.85)] leading-relaxed">
+          <pre id="payloadCodeView" class="text-[11.5px] text-cyan-200/90 whitespace-pre"><code>{}</code></pre>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const STEPS = [
+  {
+    "id": 1,
+    "title": "Open Fantasy Lab",
+    "fromNode": "browser",
+    "toNode": "web",
+    "packetLabel": "Load the page",
+    "actionSummary": "You open the site. Your browser downloads the page, the player rankings and the headshots from Azure Storage, and that's all it needs to get going.",
+    "ruleText": "Nothing is running on a server yet. It's just files.",
+    "payload": {
+      "from": "Azure Storage static website",
+      "grabs": [
+        "index.html",
+        "player rankings",
+        "player headshots"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "title": "Bring in your league",
+    "fromNode": "browser",
+    "toNode": "sleeper",
+    "packetLabel": "Pull from Sleeper",
+    "actionSummary": "Now you load your league. Paste a Sleeper ID and the app pulls all the rosters from Sleeper, or you can upload a JSON file instead.",
+    "ruleText": "Either way, you can start comparing teams and finding trades right away.",
+    "payload": {
+      "source": "Sleeper league ID or a JSON file",
+      "gets": [
+        "teams",
+        "rosters",
+        "managers"
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "title": "Save it to your library",
+    "fromNode": "browser",
+    "toNode": "api",
+    "packetLabel": "Create, read, update, delete",
+    "actionSummary": "Sign in with Microsoft and the League tab sends your league to Azure Functions. From there you can open it later, replace it with new JSON, or delete it.",
+    "ruleText": "Only allowed, signed-in accounts can touch saved leagues.",
+    "payload": {
+      "create": "Import a new league",
+      "read": "Open a saved league",
+      "update": "Replace it with new JSON",
+      "delete": "Remove it"
+    }
+  },
+  {
+    "id": 4,
+    "title": "Check the key",
+    "fromNode": "api",
+    "toNode": "vault",
+    "packetLabel": "Check the key",
+    "actionSummary": "Before Azure Functions does anything with your request, it asks Key Vault for the real API key and checks that yours matches. If it does, the request goes through.",
+    "ruleText": "The key is kept in Key Vault, never in the code.",
+    "payload": {
+      "secret": "fantasy-api-key",
+      "stored in": "Key Vault",
+      "value": "<hidden>"
+    }
+  },
+  {
+    "id": 5,
+    "title": "Save the league",
+    "fromNode": "api",
+    "toNode": "table",
+    "packetLabel": "Save the league",
+    "actionSummary": "Once the key checks out, Azure Functions saves your league as one record in Table Storage and hands the ID back to you.",
+    "ruleText": "If the app restarts, the league is still there. Replacing it keeps the same ID.",
+    "payload": {
+      "table": "FantasyLeagues",
+      "id": "<league ID>",
+      "needsReview": false
+    }
+  },
+  {
+    "id": 6,
+    "title": "Check the saved leagues",
+    "fromNode": "logic",
+    "toNode": "api",
+    "packetLabel": "Run validation",
+    "actionSummary": "Separately, a Logic App can run a check on every saved league. It grabs the key from Key Vault, then tells Azure Functions to look through them all.",
+    "ruleText": "Any league with a draft pick that isn't in the rankings gets flagged.",
+    "payload": {
+      "checks": "every saved league",
+      "flags": "picks missing from the rankings"
+    }
+  },
+  {
+    "id": 7,
+    "title": "Email the result",
+    "fromNode": "logic",
+    "toNode": "mail",
+    "packetLabel": "Email",
+    "actionSummary": "When the check wraps up, the Logic App emails you whether it worked or failed, so you don't have to open the portal to find out.",
+    "ruleText": "Even a failed run still sends an email.",
+    "payload": {
+      "to": "Outlook inbox",
+      "says": "Succeeded or Failed"
+    }
+  },
+  {
+    "id": 8,
+    "title": "Watch it all",
+    "fromNode": "insights",
+    "toNode": "monitor",
+    "packetLabel": "Dashboard",
+    "actionSummary": "Along the way, Application Insights keeps track of requests, errors and each check. The Azure dashboard puts it all on one screen.",
+    "ruleText": "One tile each for API traffic, storage, Key Vault, Logic App runs and the league checks.",
+    "payload": {
+      "tiles": [
+        "API requests",
+        "Table Storage",
+        "Key Vault",
+        "Logic App runs",
+        "Validation runs"
+      ]
+    }
+  }
+];
+    const NODES = {
+  "browser": {
+    "id": "browser",
+    "name": "Fantasy Lab browser",
+    "sub": "League Library, trades and grades",
+    "file": "Runs in browser",
+    "x": 115,
+    "y": 140,
+    "w": 210,
+    "h": 92,
+    "color": "#38bdf8"
+  },
+  "web": {
+    "id": "web",
+    "name": "Static website",
+    "sub": "Public HTML, CSV and images",
+    "file": "Azure Storage",
+    "x": 370,
+    "y": 140,
+    "w": 210,
+    "h": 92,
+    "color": "#60a5fa"
+  },
+  "sleeper": {
+    "id": "sleeper",
+    "name": "Sleeper REST API",
+    "sub": "Live roster and draft data",
+    "file": "External HTTPS",
+    "x": 1160,
+    "y": 140,
+    "w": 210,
+    "h": 92,
+    "color": "#34d399"
+  },
+  "json": {
+    "id": "json",
+    "name": "Local JSON file",
+    "sub": "Team rosters and optional picks",
+    "file": "Browser upload",
+    "x": 115,
+    "y": 257,
+    "w": 210,
+    "h": 92,
+    "color": "#a7f3d0"
+  },
+  "client": {
+    "id": "client",
+    "name": "API client",
+    "sub": "Authenticated league requests",
+    "file": "Operator / reviewer",
+    "x": 115,
+    "y": 375,
+    "w": 210,
+    "h": 92,
+    "color": "#38bdf8"
+  },
+  "api": {
+    "id": "api",
+    "name": "Azure Functions",
+    "sub": "The app's backend",
+    "file": "api/function_app.py",
+    "x": 630,
+    "y": 375,
+    "w": 210,
+    "h": 92,
+    "color": "#60a5fa"
+  },
+  "vault": {
+    "id": "vault",
+    "name": "Key Vault",
+    "sub": "Holds the API key",
+    "file": "Scoped identity grants",
+    "x": 895,
+    "y": 375,
+    "w": 210,
+    "h": 92,
+    "color": "#fbbf24"
+  },
+  "table": {
+    "id": "table",
+    "name": "Table Storage",
+    "sub": "Persistent league snapshots",
+    "file": "FantasyLeagues",
+    "x": 1160,
+    "y": 375,
+    "w": 210,
+    "h": 92,
+    "color": "#fb923c"
+  },
+  "logic": {
+    "id": "logic",
+    "name": "Logic App",
+    "sub": "Manual validation workflow",
+    "file": "Consumption plan",
+    "x": 370,
+    "y": 610,
+    "w": 210,
+    "h": 92,
+    "color": "#c084fc"
+  },
+  "insights": {
+    "id": "insights",
+    "name": "Application Insights",
+    "sub": "Requests, dependencies, events",
+    "file": "Azure Monitor",
+    "x": 630,
+    "y": 610,
+    "w": 210,
+    "h": 92,
+    "color": "#a7a8ff"
+  },
+  "mail": {
+    "id": "mail",
+    "name": "Outlook email",
+    "sub": "Success or failure notification",
+    "file": "Authorized mailbox",
+    "x": 115,
+    "y": 610,
+    "w": 210,
+    "h": 92,
+    "color": "#f472b6"
+  },
+  "monitor": {
+    "id": "monitor",
+    "name": "Azure Dashboard",
+    "sub": "Metrics and validation query",
+    "file": "Azure portal",
+    "x": 895,
+    "y": 610,
+    "w": 210,
+    "h": 92,
+    "color": "#88dfba"
+  }
+};
+    const PIPES = [
+  {
+    "fromNode": "browser",
+    "toNode": "web",
+    "d": "M220 140 H265"
+  },
+  {
+    "fromNode": "browser",
+    "toNode": "sleeper",
+    "d": "M115 94 V67 H1160 V94"
+  },
+  {
+    "fromNode": "json",
+    "toNode": "browser",
+    "d": "M115 211 V186"
+  },
+  {
+    "fromNode": "browser",
+    "toNode": "browser",
+    "d": "M220 164 H239 V198 H174 V186"
+  },
+  {
+    "fromNode": "browser",
+    "toNode": "api",
+    "d": "M216 185 H497 V341 H525"
+  },
+  {
+    "fromNode": "client",
+    "toNode": "api",
+    "d": "M220 375 H525"
+  },
+  {
+    "fromNode": "api",
+    "toNode": "vault",
+    "d": "M735 375 H790"
+  },
+  {
+    "fromNode": "api",
+    "toNode": "sleeper",
+    "d": "M630 329 V233 H1160 V186"
+  },
+  {
+    "fromNode": "api",
+    "toNode": "table",
+    "d": "M630 329 V285 H1160 V329"
+  },
+  {
+    "fromNode": "logic",
+    "toNode": "vault",
+    "d": "M370 564 V485 H895 V421"
+  },
+  {
+    "fromNode": "logic",
+    "toNode": "api",
+    "d": "M370 564 V450 H630 V421"
+  },
+  {
+    "fromNode": "logic",
+    "toNode": "mail",
+    "d": "M265 610 H220"
+  },
+  {
+    "fromNode": "api",
+    "toNode": "insights",
+    "d": "M655 421 V564"
+  },
+  {
+    "fromNode": "insights",
+    "toNode": "monitor",
+    "d": "M735 610 H790"
+  },
+  {
+    "fromNode": "table",
+    "toNode": "monitor",
+    "d": "M1160 421 V610 H1000"
+  },
+  {
+    "fromNode": "vault",
+    "toNode": "monitor",
+    "d": "M895 421 V564"
+  },
+  {
+    "fromNode": "logic",
+    "toNode": "monitor",
+    "d": "M370 656 V695 H895 V656"
+  }
+];
+    const map = document.getElementById('architectureMap');
+    let currentStep=0,isPlaying=false,animProgress=0,lastTime=performance.now();
+    const escapeXml=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+    function drawTopology(){
+      const step=STEPS[currentStep];
+      let activePath='';
+      const edges=PIPES.map(edge=>{
+        const active=step.fromNode===edge.fromNode&&step.toNode===edge.toNode;
+        if(active)activePath=edge.d;
+        return `<path class="map-edge${active?' active':''}" style="--edge-color:${NODES[step.toNode].color}" d="${edge.d}" marker-end="url(#${active?'activeArrow':'arrow'})"/>`;
+      }).join('');
+      const cards=Object.values(NODES).map(node=>{
+        const active=node.id===step.fromNode||node.id===step.toNode;
+        const x=node.x-node.w/2,y=node.y-node.h/2;
+        const sub=node.sub;
+        return `<g class="map-node" role="button" tabindex="0" data-node="${node.id}" aria-label="${escapeXml(node.name)}. ${escapeXml(node.sub)}" aria-pressed="${active}" style="--node-color:${node.color}"><rect class="card" x="${x}" y="${y}" width="${node.w}" height="${node.h}" rx="12" fill="${active?'#14243a':'#101b2b'}" stroke="${node.color}66"/><rect x="${x+12}" y="${y+15}" width="4" height="14" rx="2" fill="${node.color}"/><text class="node-title" x="${x+24}" y="${y+27}">${node.name}</text><text class="node-sub" x="${x+14}" y="${y+49}">${escapeXml(sub)}</text><text class="node-file" x="${x+14}" y="${y+node.h-15}">${node.file}</text></g>`;
+      }).join('');
+      map.innerHTML=`<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10" fill="#718ba8"/></marker><marker id="activeArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10" fill="${NODES[step.toNode].color}"/></marker></defs>
+      <path d="M273 77 H1018 Q1038 77 1038 97 V198 Q1038 218 1058 218 H1256 Q1276 218 1276 238 V692 Q1276 712 1256 712 H273 Q253 712 253 692 V97 Q253 77 273 77Z" fill="#0b1524" stroke="#3b628b"/>
+      <text x="274" y="302" class="map-caption">AZURE FINAL PROJECT RESOURCES</text>
+      ${edges}${cards}
+      ${activePath?`<circle id="trace-packet" r="4" fill="white"><animateMotion dur="3s" repeatCount="indefinite" path="${activePath}"/></circle>`:''}`;
+    }
+    map.addEventListener('click',event=>{
+      const node=event.target.closest('[data-node]');if(!node)return;
+      const index=STEPS.findIndex(step=>step.toNode===node.dataset.node||step.fromNode===node.dataset.node);
+      if(index>=0){isPlaying=false;playText.textContent='Play';playIcon.textContent='▶';setStep(index)}
+    });
+    map.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){if(event.target.matches('[data-node]')){event.preventDefault();event.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}}});
+    function render(time){
+      const delta=Math.min((time-lastTime)/1000,.1);lastTime=time;
+      if(isPlaying){animProgress+=delta*.24;if(animProgress>=1){animProgress=0;setStep((currentStep+1)%STEPS.length)}}
+      requestAnimationFrame(render);
+    }
+
+    const progressFill = document.getElementById('progressFill');
+    const progressTrackArea = document.getElementById('progressTrackArea');
+
+    function setStep(idx) {
+      if (idx < 0 || idx >= STEPS.length) return;
+      currentStep = idx;
+      animProgress = 0;
+      updateUI();
+    }
+
+    function updateUI() {
+      const step = STEPS[currentStep];
+      document.getElementById('traceTitle').textContent=step.title;
+      document.getElementById('traceSummary').textContent=step.actionSummary;
+      document.getElementById('traceRule').textContent=step.ruleText;
+      const phase=currentStep;
+      document.querySelectorAll('.request-route span').forEach((el,i)=>{if(i===phase)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current')});
+      drawTopology();
+
+      document.getElementById('stepNumberBadge').textContent = step.id;
+      document.getElementById('stepPhaseTitle').textContent = `Step ${step.id} of ${STEPS.length}`;
+      document.getElementById('stepActionTitle').textContent = step.title;
+      document.getElementById('stepCounterText').textContent = `Step ${step.id} of ${STEPS.length}`;
+
+      const percent = ((currentStep + 1) / STEPS.length) * 100;
+      progressFill.style.width = `${percent}%`;
+      progressTrackArea.setAttribute('aria-valuemax',String(STEPS.length));
+      progressTrackArea.setAttribute('aria-valuenow',String(step.id));
+      progressTrackArea.setAttribute('aria-valuetext',`Step ${step.id}: ${step.title}`);
+
+      document.getElementById('componentLabel').textContent = step.fromNode===step.toNode ? `Within ${NODES[step.toNode].name}` : `${NODES[step.fromNode].name} → ${NODES[step.toNode].name}`;
+      document.getElementById('traceDirection').textContent=step.packetLabel;
+
+      const codeView = document.getElementById('payloadCodeView');
+      const toggleContainer = document.getElementById('payloadViewSwitcher');
+
+      toggleContainer.innerHTML='<span id="payloadFormatBadge" class="text-[10px] code-font text-cyan-300">Details</span>';
+      codeView.textContent=JSON.stringify(step.payload,null,2);
+    }
+
+    function handleScrubberEvent(e) {
+      const rect = progressTrackArea.getBoundingClientRect();
+      const clickX = Math.max(0, Math.min(e.clientX - rect.left, rect.width));
+      const ratio = clickX / rect.width;
+      const targetStep = Math.min(STEPS.length - 1, Math.floor(ratio * STEPS.length));
+      setStep(targetStep);
+    }
+    progressTrackArea.addEventListener('click', handleScrubberEvent);
+    progressTrackArea.addEventListener('keydown',event=>{let index=currentStep;if(event.key==='ArrowRight')index++;else if(event.key==='ArrowLeft')index--;else if(event.key==='Home')index=0;else if(event.key==='End')index=STEPS.length-1;else return;event.preventDefault();setStep(index)});
+
+    const btnPlay = document.getElementById('btnPlay');
+    const playText = document.getElementById('playText');
+    const playIcon = document.getElementById('playIcon');
+
+    btnPlay.addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      playText.textContent = isPlaying ? "Pause" : "Play";
+      playIcon.textContent = isPlaying ? "⏸" : "▶";
+    });
+
+    document.getElementById('btnNext').addEventListener('click', () => {
+      isPlaying = false;
+      playText.textContent = "Play";
+      playIcon.textContent = "▶";
+      if (currentStep < STEPS.length - 1) setStep(currentStep + 1);
+    });
+
+    document.getElementById('btnPrev').addEventListener('click', () => {
+      isPlaying = false;
+      playText.textContent = "Play";
+      playIcon.textContent = "▶";
+      if (currentStep > 0) setStep(currentStep - 1);
+    });
+
+    document.getElementById('btnReset').addEventListener('click', () => {
+      isPlaying = false;
+      playText.textContent = "Play";
+      playIcon.textContent = "▶";
+      setStep(0);
+    });
+
+
+    const flow=document.getElementById('viewFlow'),details=document.getElementById('detailsPanel'),divider=document.getElementById('panelDivider'),expandDetails=document.getElementById('expandDetails');
+    const smallScreen=matchMedia('(max-width:850px)');
+    let expanded=false,restoreWidth=null,dragStart=null,didDrag=false;
+    function panelLimits(){return {min:310,max:Math.max(310,flow.clientWidth-190)}}
+    function setPanelWidth(width){
+      const limits=panelLimits(),value=Math.round(Math.max(limits.min,Math.min(limits.max,width)));
+      flow.style.setProperty('--details-width',value+'px');
+      divider.setAttribute('aria-valuemin',limits.min);divider.setAttribute('aria-valuemax',limits.max);divider.setAttribute('aria-valuenow',value);
+      divider.setAttribute('aria-valuetext',value+' pixels for details');
+    }
+    function updatePanelState(){
+      flow.classList.toggle('details-focus',expanded);expandDetails.textContent=expanded?'Restore ↙':'Expand ↗';expandDetails.setAttribute('aria-expanded',String(expanded));
+      divider.querySelector('span').textContent=expanded?'›':'‹';
+      flow.querySelector('section').inert=expanded&&smallScreen.matches;
+    }
+    function toggleDetails(){
+      if(!expanded){restoreWidth=details.getBoundingClientRect().width;expanded=true;if(!smallScreen.matches)setPanelWidth(flow.clientWidth*.8)}
+      else{expanded=false;if(restoreWidth!==null)setPanelWidth(restoreWidth)}
+      updatePanelState();
+    }
+    expandDetails.addEventListener('click',toggleDetails);
+    divider.addEventListener('pointerdown',event=>{if(event.button!==0)return;didDrag=false;dragStart={x:event.clientX,width:details.getBoundingClientRect().width};divider.setPointerCapture(event.pointerId)});
+    divider.addEventListener('pointermove',event=>{
+      if(!dragStart)return;const delta=dragStart.x-event.clientX;if(!didDrag&&Math.abs(delta)<4)return;
+      didDrag=true;expanded=false;document.body.classList.add('resizing');setPanelWidth(dragStart.width+delta);updatePanelState();
+    });
+    function endResize(){dragStart=null;document.body.classList.remove('resizing')}
+    divider.addEventListener('pointerup',endResize);divider.addEventListener('pointercancel',()=>{didDrag=true;endResize()});divider.addEventListener('lostpointercapture',endResize);
+    divider.addEventListener('click',()=>{if(didDrag){didDrag=false;return}toggleDetails()});
+    divider.addEventListener('keydown',event=>{
+      if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleDetails();return}
+      const limits=panelLimits(),width=details.getBoundingClientRect().width;
+      if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+      event.preventDefault();expanded=false;setPanelWidth(event.key==='Home'?limits.min:event.key==='End'?limits.max:width+(event.key==='ArrowLeft'?40:-40));updatePanelState();
+    });
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&expanded)toggleDetails()});
+    window.addEventListener('resize',()=>{if(!smallScreen.matches){if(expanded)setPanelWidth(flow.clientWidth*.8);else if(flow.style.getPropertyValue('--details-width'))setPanelWidth(details.getBoundingClientRect().width)}updatePanelState()});
+    setPanelWidth(details.getBoundingClientRect().width);
+
+    updateUI();
+    requestAnimationFrame(render);
+  </script>
+</body>
+</html>

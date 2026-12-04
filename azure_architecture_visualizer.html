@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fantasy Lab on Azure</title>
+<style>
+:root{color-scheme:dark;--ink:#eaf3ff;--muted:#91a9c1;--cyan:#78d6ff}*{box-sizing:border-box}body{margin:0;background:#070d16;color:var(--ink);font-family:Inter,"Segoe UI",sans-serif;overflow:hidden}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:5px}.heading{height:64px;padding:0 4%;display:flex;align-items:center}.eyebrow{font:600 15px ui-monospace,Consolas,monospace;letter-spacing:.12em;color:var(--cyan);text-transform:uppercase;margin:0}.canvas{position:relative;margin:0 3%;height:calc(100dvh - 146px);min-height:200px;overflow:hidden;border:1px solid #ffffff10;border-radius:18px;touch-action:none;background:radial-gradient(ellipse at 45% 45%,#102b43 0,transparent 67%),#080f1a;background-image:linear-gradient(#6384a508 1px,transparent 1px),linear-gradient(90deg,#6384a508 1px,transparent 1px);background-size:32px 32px;isolation:isolate}.camera{position:absolute;left:0;top:0;width:1200px;height:740px;transform-origin:0 0;will-change:transform;transition:transform 450ms cubic-bezier(.2,.8,.16,1)}.tile{position:absolute;border:1px solid color-mix(in srgb,var(--accent),transparent 52%);border-radius:12px;background:linear-gradient(125deg,color-mix(in srgb,var(--accent),#0b1624 91%),#0b1624 78%);box-shadow:0 16px 40px #0003;transform-origin:center center;transition:opacity 300ms,border-color 200ms;overflow:hidden;text-align:left}.tile.scope{background:transparent;border-style:dashed;box-shadow:none}.tile.scope>*{display:none}.tile[role=button]{cursor:pointer}.tile[role=button]:hover{border-color:var(--accent);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent),transparent 65%),0 20px 50px #0004}.tile.hidden{visibility:hidden;opacity:0;pointer-events:none}.tile.muted{pointer-events:none}.tile .content{position:absolute;inset:0;padding:var(--pad,22px);pointer-events:none}.tile .kind{font:var(--small,9px) ui-monospace,Consolas,monospace;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}.tile h2{font-size:var(--font,23px);font-weight:500;line-height:1.14;letter-spacing:-.035em;margin:8px 0}.tile p{font-size:var(--body,12px);line-height:1.6;color:#a9bfd3;margin:0;max-width:95%}.tile .enter{position:absolute;right:var(--pad,22px);bottom:var(--pad,22px);font-size:var(--small,9px);color:var(--accent)}.tile.ancestor .content{opacity:.55}.tile.ancestor p,.tile.ancestor .enter{display:none}.tile.ancestor h2{margin-top:5px}.tile.focus .enter{display:none}.tile.leaf{box-shadow:0 10px 25px #0002}.tile.leaf .enter{display:none}.footer{height:82px;padding:13px 4%;display:flex;justify-content:space-between;gap:15px;align-items:center}.crumbs{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.crumbs button{border:0;background:none;padding:4px 0;color:#8ba3bb;font-size:11px}.crumbs button:last-of-type{color:#ddf1ff}.crumbs span{color:#415870;font-size:11px}.actions{display:flex;gap:8px;flex-shrink:0}.actions button{border:1px solid #344e68;border-radius:8px;padding:8px 13px;background:#102034;font-size:11px}.actions button:disabled{opacity:.3;cursor:default}.hint{font-size:10px;color:#748da7;margin:7px 0 0}.sr-only{position:absolute;top:0;left:0;margin:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:650px){.heading{height:58px;padding:0 5%}.eyebrow{font-size:12px;letter-spacing:.08em}.canvas{height:calc(100dvh - 167px);margin:0 2%;border-radius:12px}.footer{height:109px;align-items:flex-start;padding-top:14px}.crumbs button{font-size:10px}.hint{max-width:240px;line-height:1.6}.actions button{padding:8px 10px}.tile{border-radius:8px}}
+@media(prefers-reduced-motion:reduce){.camera,.tile{transition:none!important}}
+</style></head><body>
+<section class="heading"><h1 class="eyebrow">Explore Fantasy Lab on Azure</h1></section>
+<main class="canvas" id="canvas" aria-label="Interactive map of Fantasy Lab on Azure" tabindex="0"><div class="camera" id="camera"></div></main>
+<footer class="footer"><div><nav class="crumbs" id="crumbs" aria-label="Map navigation"></nav><p class="hint">Click a service or scroll down to explore. Scroll up or press Up to go back.</p></div><div class="actions"><button id="back" aria-label="Go back one level">↑ Back</button><button id="reset">Overview</button></div></footer>
+<p class="sr-only" id="announcement" role="status" aria-live="polite"></p><noscript>Turn on JavaScript to explore the map.</noscript>
+<script>
+(() => {
+  const nodes = [
+  {
+    "id": "azure",
+    "x": 0,
+    "y": 0,
+    "w": 1200,
+    "h": 740,
+    "title": "Fantasy Lab on Azure",
+    "kind": "North Central US",
+    "color": "#6f9cbf",
+    "scope": true,
+    "children": [
+      "compute",
+      "storage",
+      "vault",
+      "workflow",
+      "telemetry",
+      "dashboard"
+    ],
+    "preferred": "compute"
+  },
+  {
+    "id": "compute",
+    "parent": "azure",
+    "x": 25,
+    "y": 100,
+    "w": 370,
+    "h": 280,
+    "title": "Azure Functions",
+    "kind": "Final Project API",
+    "text": "This is the app's backend. It saves your leagues, looks them up, and runs the check on all of them.",
+    "color": "#74caff",
+    "children": [
+      "compute-0",
+      "compute-1",
+      "compute-2"
+    ]
+  },
+  {
+    "id": "compute-0",
+    "parent": "compute",
+    "x": 39,
+    "y": 153,
+    "w": 342,
+    "h": 61,
+    "title": "Manage league snapshots",
+    "kind": "League API",
+    "text": "When you save, open, replace or delete a league, this is the part that does it.",
+    "color": "#74caff"
+  },
+  {
+    "id": "compute-1",
+    "parent": "compute",
+    "x": 39,
+    "y": 223,
+    "w": 342,
+    "h": 61,
+    "title": "Check rankings coverage",
+    "kind": "Batch validation",
+    "text": "Looks through every saved league and flags any draft pick that isn't in the rankings.",
+    "color": "#74caff"
+  },
+  {
+    "id": "compute-2",
+    "parent": "compute",
+    "x": 39,
+    "y": 293,
+    "w": 342,
+    "h": 61,
+    "title": "Access other services",
+    "kind": "Managed identity",
+    "text": "Azure gives the app its own login, so it can reach the key and the saved leagues without anyone typing a password.",
+    "color": "#74caff"
+  },
+  {
+    "id": "storage",
+    "parent": "azure",
+    "x": 415,
+    "y": 100,
+    "w": 370,
+    "h": 280,
+    "title": "Azure Storage",
+    "kind": "Keeps files and league snapshots",
+    "text": "Where everything gets stored: the website itself and your saved leagues.",
+    "color": "#c1a3ff",
+    "children": [
+      "storage-0",
+      "storage-1",
+      "storage-2"
+    ]
+  },
+  {
+    "id": "storage-0",
+    "parent": "storage",
+    "x": 429,
+    "y": 153,
+    "w": 342,
+    "h": 61,
+    "title": "Fantasy Lab public dashboard",
+    "kind": "Static website",
+    "text": "The public version of Fantasy Lab. It's just files, so there's no server to run.",
+    "color": "#c1a3ff"
+  },
+  {
+    "id": "storage-1",
+    "parent": "storage",
+    "x": 429,
+    "y": 223,
+    "w": 342,
+    "h": 61,
+    "title": "Keep saved leagues",
+    "kind": "Table Storage",
+    "text": "Each saved league is one record here, so it's still there after the app restarts.",
+    "color": "#c1a3ff"
+  },
+  {
+    "id": "storage-2",
+    "parent": "storage",
+    "x": 429,
+    "y": 293,
+    "w": 342,
+    "h": 61,
+    "title": "Keep the app files",
+    "kind": "Function App",
+    "text": "The files the backend needs in order to run.",
+    "color": "#c1a3ff"
+  },
+  {
+    "id": "vault",
+    "parent": "azure",
+    "x": 805,
+    "y": 100,
+    "w": 370,
+    "h": 280,
+    "title": "Azure Key Vault",
+    "kind": "Protects the API key",
+    "text": "A locked box for the API key, so it never has to sit in the code.",
+    "color": "#ffd08c",
+    "children": [
+      "vault-0",
+      "vault-1",
+      "vault-2"
+    ]
+  },
+  {
+    "id": "vault-0",
+    "parent": "vault",
+    "x": 819,
+    "y": 153,
+    "w": 342,
+    "h": 61,
+    "title": "Check the key",
+    "kind": "Azure Functions",
+    "text": "When a request comes in, the backend checks its key against this one.",
+    "color": "#ffd08c"
+  },
+  {
+    "id": "vault-1",
+    "parent": "vault",
+    "x": 819,
+    "y": 223,
+    "w": 342,
+    "h": 61,
+    "title": "Get the current key",
+    "kind": "Logic App",
+    "text": "Before it runs the league check, the Logic App grabs the current key from here.",
+    "color": "#ffd08c"
+  },
+  {
+    "id": "vault-2",
+    "parent": "vault",
+    "x": 819,
+    "y": 293,
+    "w": 342,
+    "h": 61,
+    "title": "Replace the key",
+    "kind": "Key rotation",
+    "text": "Swap in a new key and everything starts using it right away.",
+    "color": "#ffd08c"
+  },
+  {
+    "id": "workflow",
+    "parent": "azure",
+    "x": 25,
+    "y": 410,
+    "w": 370,
+    "h": 280,
+    "title": "Azure Logic Apps",
+    "kind": "Batch validation",
+    "text": "One click runs the league check, then emails you how it went.",
+    "color": "#b8a2ff",
+    "children": [
+      "workflow-0",
+      "workflow-1",
+      "workflow-2"
+    ]
+  },
+  {
+    "id": "workflow-0",
+    "parent": "workflow",
+    "x": 39,
+    "y": 463,
+    "w": 342,
+    "h": 61,
+    "title": "Read the key",
+    "kind": "Key Vault",
+    "text": "Grab the API key from Key Vault. It's hidden from the run history.",
+    "color": "#b8a2ff"
+  },
+  {
+    "id": "workflow-1",
+    "parent": "workflow",
+    "x": 39,
+    "y": 533,
+    "w": 342,
+    "h": 61,
+    "title": "Validate saved leagues",
+    "kind": "PATCH /api/leagues/validate",
+    "text": "Tell the backend to check every saved league and flag the ones with missing picks.",
+    "color": "#b8a2ff"
+  },
+  {
+    "id": "workflow-2",
+    "parent": "workflow",
+    "x": 39,
+    "y": 603,
+    "w": 342,
+    "h": 61,
+    "title": "Email the result",
+    "kind": "Outlook",
+    "text": "Send an email saying the check worked or failed, so you don't have to go look.",
+    "color": "#b8a2ff"
+  },
+  {
+    "id": "telemetry",
+    "parent": "azure",
+    "x": 415,
+    "y": 410,
+    "w": 370,
+    "h": 280,
+    "title": "Application Insights",
+    "kind": "Tracks app activity",
+    "text": "Keeps a log of what the app is doing and when something goes wrong.",
+    "color": "#88dfba",
+    "children": [
+      "telemetry-0",
+      "telemetry-1",
+      "telemetry-2"
+    ]
+  },
+  {
+    "id": "telemetry-0",
+    "parent": "telemetry",
+    "x": 429,
+    "y": 463,
+    "w": 342,
+    "h": 61,
+    "title": "Watch requests live",
+    "kind": "Live Metrics",
+    "text": "Watch requests show up as someone uses the app.",
+    "color": "#88dfba"
+  },
+  {
+    "id": "telemetry-1",
+    "parent": "telemetry",
+    "x": 429,
+    "y": 533,
+    "w": 342,
+    "h": 61,
+    "title": "Trace a validation run",
+    "kind": "Validation event",
+    "text": "Follow a single league check from start to finish.",
+    "color": "#88dfba"
+  },
+  {
+    "id": "telemetry-2",
+    "parent": "telemetry",
+    "x": 429,
+    "y": 603,
+    "w": 342,
+    "h": 61,
+    "title": "Check storage calls",
+    "kind": "Table Storage",
+    "text": "See whether the app's calls to storage worked.",
+    "color": "#88dfba"
+  },
+  {
+    "id": "dashboard",
+    "parent": "azure",
+    "x": 805,
+    "y": 410,
+    "w": 370,
+    "h": 280,
+    "title": "Azure Dashboard",
+    "kind": "Shows the project’s health",
+    "text": "One page in the Azure portal with everything on it.",
+    "color": "#72dece",
+    "children": [
+      "dashboard-0",
+      "dashboard-1",
+      "dashboard-2"
+    ]
+  },
+  {
+    "id": "dashboard-0",
+    "parent": "dashboard",
+    "x": 819,
+    "y": 463,
+    "w": 342,
+    "h": 61,
+    "title": "API and storage",
+    "kind": "App activity",
+    "text": "How much the app and storage are being used.",
+    "color": "#72dece"
+  },
+  {
+    "id": "dashboard-1",
+    "parent": "dashboard",
+    "x": 819,
+    "y": 533,
+    "w": 342,
+    "h": 61,
+    "title": "Key use and workflow runs",
+    "kind": "Security and automation",
+    "text": "Key Vault activity, plus which Logic App runs passed or failed.",
+    "color": "#72dece"
+  },
+  {
+    "id": "dashboard-2",
+    "parent": "dashboard",
+    "x": 819,
+    "y": 603,
+    "w": 342,
+    "h": 61,
+    "title": "Draft check results",
+    "kind": "Validation chart",
+    "text": "How many leagues each check looked at and changed.",
+    "color": "#72dece"
+  }
+];
+  const byId = Object.fromEntries(nodes.map(node => [node.id,node]));
+  const canvas = document.getElementById('canvas'), camera = document.getElementById('camera');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let path = ['azure'], focus = 'azure', busyUntil = 0, wheelAmount = 0, wheelTimer;
+  const expanded = new Set(['azure']);
+  const elements = {};
+  for (const node of nodes) {
+    const el = document.createElement('article');
+    el.className = 'tile hidden' + (node.scope ? ' scope' : '') + (!node.children ? ' leaf' : '');el.dataset.node = node.id;
+    el.style.setProperty('--accent',node.color);
+    const content = document.createElement('div');content.className='content';
+    for (const [tag,cls,value] of [['div','kind',node.kind],['h2','',node.title],['p','',node.text||''],['span','enter',node.children?'Explore ↘':'']]) {
+      const part=document.createElement(tag);part.className=cls;part.textContent=value;part.style.whiteSpace=tag==='p'?'pre-line':'';
+      if(tag==='h2'&&!node.children){part.replaceChildren();const number=document.createElement('span');number.textContent=String(byId[node.parent].children.indexOf(node.id)+1).padStart(2,'0');number.style.color=node.color;number.style.opacity='.65';const label=document.createElement('span');label.textContent=value;part.append(number,label);part.style.display='flex';part.style.gap='0.65em'}
+      content.append(part);
+    }
+    el.append(content);camera.append(el);elements[node.id]=el;
+    if(node.children&&!node.scope){el.setAttribute('role','button');el.setAttribute('aria-label','Explore '+node.title);el.addEventListener('click',()=>enter(node.id));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();enter(node.id)}})}
+  }
+  function ancestry(id){const result=[];while(id){result.unshift(id);id=byId[id].parent}return result}
+  function render(arriving=[]) {
+    const root=byId[focus], cw=canvas.clientWidth,ch=canvas.clientHeight;
+    const mobile=cw<650,children=root.children||[],positions={};
+    const frame=mobile?{...root,h:root.w*(ch-36)/(cw-36)}:root;
+    positions[focus]=frame;
+    if(mobile){
+      const cols=children.length>=4?2:1,rows=Math.ceil(children.length/cols);
+      children.forEach((id,i)=>positions[id]={x:frame.x+frame.w*(.045+(i%cols)*.48),y:frame.y+frame.h*(.23+Math.floor(i/cols)*(.72/rows)),w:frame.w*(cols===1?.91:.43),h:frame.h*(.72/rows-.035)});
+    }
+    const overviewScale=Math.min((cw-36)/byId.azure.w,(ch-36)/byId.azure.h);
+    const depth=Math.min(path.length-1,4);
+    const scale=mobile?Math.min((cw-36)/frame.w,(ch-36)/frame.h):overviewScale*(1+depth*.025);
+    // Keep the full resource context in view; selection only nudges the camera toward its center.
+    const centerX=600+(root.x+root.w/2-600)*.24,centerY=370+(root.y+root.h/2-370)*.24;
+    const desiredX=(cw-byId.azure.w*scale)/2-(centerX-600)*scale;
+    const minX=Math.min(18,cw-byId.azure.w*scale-18),maxX=Math.max(18,cw-byId.azure.w*scale-18);
+    const tx=mobile?(cw-frame.w*scale)/2-frame.x*scale:Math.max(minX,Math.min(maxX,desiredX));
+    const ty=mobile?(ch-frame.h*scale)/2-frame.y*scale:Math.max(-8,(ch-byId.azure.h*scale)/2-(centerY-370)*scale);
+    camera.style.transform=`translate(${tx}px,${ty}px) scale(${scale})`;
+    const ancestors=ancestry(focus);
+    for(const node of nodes){
+      const el=elements[node.id],isAncestor=ancestors.includes(node.id),isChild=children.includes(node.id),visible=mobile?(isChild||node.id===focus):(node.id==='azure'||expanded.has(node.parent));
+      const open=expanded.has(node.id)&&node.id!=='azure';
+      el.classList.toggle('hidden',!visible);el.classList.toggle('ancestor',open&&node.id!==focus);el.classList.toggle('focus',node.id===focus);el.classList.toggle('muted',isAncestor);
+      el.tabIndex=visible&&!isAncestor&&node.children?0:-1;el.setAttribute('aria-hidden',String(!visible));
+      if(node.children)el.setAttribute('aria-expanded',String(expanded.has(node.id)));
+      const box=positions[node.id]||node;
+      Object.assign(el.style,{left:box.x+'px',top:box.y+'px',width:box.w+'px',height:box.h+'px'});
+      const sw=box.w*scale,sh=box.h*scale;
+      const compact=!mobile&&(sw<150||sh<100),pipeline=!mobile&&!node.children;
+      const detailParent=node.children?.every(id=>!byId[id].children);
+      const host=false,hostDetail=pipeline;
+      const font=host?Math.min(20,sw/7.5):pipeline?Math.min(hostDetail?14:12,sh*.6):Math.min(open&&(sh<170||detailParent)?16:isChild?(mobile?20:25):21,Math.max(10,sw/10),sh/4.5);
+      el.style.borderWidth='0';el.style.borderRadius=(pipeline?4:12)/scale+'px';
+      el.style.boxShadow=pipeline?'none':`inset 0 0 0 ${1/scale}px color-mix(in srgb,${node.color},transparent 45%),0 ${12/scale}px ${30/scale}px #0002`;
+      el.querySelector('.kind').style.display=compact||pipeline||(open&&(sh<170||detailParent))?'none':'';
+      el.querySelector('h2').style.margin=`${(compact||open?0:mobile?5:8)/scale}px 0 ${(compact||open?0:mobile?5:9)/scale}px`;
+      el.style.setProperty('--font',font/scale+'px');el.style.setProperty('--body',(host?14:hostDetail?10.5:Math.min(mobile?10:12,Math.max(9,sw/23)))/scale+'px');el.style.setProperty('--small',Math.min(mobile?8:9,Math.max(7,sw/28))/scale+'px');el.style.setProperty('--pad',Math.min(pipeline?4:compact||open?9:mobile?12:23,Math.max(6,sw*.055))/scale+'px');
+      el.querySelector('p').style.display=hostDetail||(!node.children&&mobile)||(!open&&isChild&&sh>95)?'':'none';el.querySelector('.enter').style.display=!open&&isChild&&node.children&&sh>140?'':'none';
+      if(arriving.includes(node.id)&&!reduced.matches)el.animate([{transform:`translateY(${-24/scale}px)`,opacity:0},{transform:'translateY(0)',opacity:1}],{duration:450,delay:children.indexOf(node.id)*40,easing:'cubic-bezier(.18,.78,.18,1)',fill:'backwards'});
+    }
+    const crumbs=document.getElementById('crumbs');crumbs.replaceChildren();
+    path.forEach((id,i)=>{if(i){const sep=document.createElement('span');sep.textContent='›';crumbs.append(sep)}const b=document.createElement('button');b.textContent=id==='azure'?'Azure':byId[id].title;b.addEventListener('click',()=>navigate(i));crumbs.append(b)});
+    document.getElementById('back').disabled=expanded.size===1;document.getElementById('announcement').textContent=root.title+'. '+children.map(id=>byId[id].title).join(', ');
+  }
+  function enter(id){const node=byId[id];if(!node?.children||id===focus||elements[id].classList.contains('hidden'))return;const arriving=expanded.has(id)?[]:node.children;path=ancestry(id);path.forEach(key=>expanded.add(key));focus=id;busyUntil=performance.now()+(reduced.matches?0:600);render(arriving);canvas.focus({preventScroll:true})}
+  function navigate(index){if(index<0)return;path=path.slice(0,index+1);focus=path.at(-1);busyUntil=performance.now()+(reduced.matches?0:450);render()}
+  function back(){
+    if(expanded.size===1)return;
+    // Other branches can stay open after the camera returns to the overview.
+    const branch=focus==='azure'?[...expanded].at(-1):focus;
+    for(const id of expanded)if(ancestry(id).includes(branch))expanded.delete(id);
+    navigate(Math.max(0,path.length-2));
+  }
+  function reset(){expanded.clear();expanded.add('azure');navigate(0)}
+  function forward(target){const hovered=target?.closest?.('[data-node]')?.dataset.node,root=byId[focus];if(hovered&&!path.includes(hovered)){enter(hovered);return}enter(root.preferred||root.children?.find(id=>byId[id].children))}
+  document.addEventListener('wheel',e=>{
+    if(!canvas.contains(e.target)&&e.deltaY>=0)return;
+    e.preventDefault();
+    if(performance.now()<busyUntil)return;
+    if(Math.sign(wheelAmount)!==Math.sign(e.deltaY))wheelAmount=0;
+    wheelAmount+=e.deltaY*(e.deltaMode===1?16:1);
+    clearTimeout(wheelTimer);
+    wheelTimer=setTimeout(()=>wheelAmount=0,180);
+    if(Math.abs(wheelAmount)<45)return;
+    const direction=wheelAmount;
+    wheelAmount=0;
+    direction>0?forward(e.target):back();
+  },{passive:false});
+  document.getElementById('back').addEventListener('click',back);document.getElementById('reset').addEventListener('click',reset);
+  addEventListener('keydown',e=>{if(e.target.closest('button,a')||e.defaultPrevented)return;if(['ArrowDown','PageDown','ArrowUp','PageUp','Escape','Home',' '].includes(e.key)){e.preventDefault();if(e.key==='Home')reset();else if(['ArrowUp','PageUp','Escape'].includes(e.key)||e.shiftKey)back();else forward(document.activeElement)}});
+  let touchY=0;canvas.addEventListener('touchstart',e=>{touchY=e.touches[0].clientY},{passive:true});canvas.addEventListener('touchend',e=>{const delta=touchY-e.changedTouches[0].clientY;if(Math.abs(delta)>40&&performance.now()>=busyUntil)delta>0?forward(e.target):back()},{passive:true});
+  new ResizeObserver(()=>render()).observe(canvas);render(byId.azure.children);
+})();
+</script></body></html>
