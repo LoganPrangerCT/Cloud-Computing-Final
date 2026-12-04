@@ -1,0 +1,16 @@
+.git/
+.venv/
+.python_packages/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vscode/
+local.settings.json
+local.settings.example.json
+.env
+.env.*
+scripts/
+tests/
+test-results/
+*.md
+*.log

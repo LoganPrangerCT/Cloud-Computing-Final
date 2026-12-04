@@ -1,0 +1,111 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "workflowName": {"type": "string"},
+    "location": {"type": "string"},
+    "vaultUri": {"type": "string"},
+    "apiHost": {"type": "string"},
+    "recipient": {"type": "string"},
+    "outlookConnection": {"type": "string"},
+    "enabled": {"type": "bool", "defaultValue": false}
+  },
+  "resources": [{
+    "type": "Microsoft.Logic/workflows",
+    "apiVersion": "2019-05-01",
+    "name": "[parameters('workflowName')]",
+    "location": "[parameters('location')]",
+    "identity": {"type": "SystemAssigned"},
+    "properties": {
+      "state": "[if(parameters('enabled'), 'Enabled', 'Disabled')]",
+      "definition": {
+        "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+        "contentVersion": "1.0.0.0",
+        "parameters": {
+          "vaultUri": {"type": "String"},
+          "apiHost": {"type": "String"},
+          "recipient": {"type": "String"},
+          "$connections": {"type": "Object", "defaultValue": {}}
+        },
+        "triggers": {
+          "Manual": {"type": "Request", "kind": "Http", "inputs": {"method": "POST", "schema": {}}}
+        },
+        "actions": {
+          "Read_API_key": {
+            "type": "Http",
+            "runAfter": {},
+            "inputs": {
+              "method": "GET",
+              "uri": "@concat(parameters('vaultUri'), 'secrets/fantasy-api-key?api-version=7.4')",
+              "authentication": {"type": "ManagedServiceIdentity", "audience": "https://vault.azure.net"}
+            },
+            "runtimeConfiguration": {"secureData": {"properties": ["outputs"]}}
+          },
+          "Validate_leagues": {
+            "type": "Http",
+            "runAfter": {"Read_API_key": ["Succeeded"]},
+            "inputs": {
+              "method": "PATCH",
+              "uri": "@concat('https://', parameters('apiHost'), '/api/leagues/validate')",
+              "headers": {
+                "x-api-key": "@body('Read_API_key')?['value']",
+                "x-validation-run-id": "@workflow().run.name"
+              },
+              "retryPolicy": {"type": "none"}
+            },
+            "runtimeConfiguration": {"secureData": {"properties": ["inputs"]}}
+          },
+          "Record_outcome": {
+            "type": "Compose",
+            "runAfter": {"Validate_leagues": ["Succeeded", "Failed", "Skipped", "TimedOut"]},
+            "inputs": {
+              "runId": "@workflow().run.name",
+              "recordedAt": "@utcNow()",
+              "vaultStatus": "@actions('Read_API_key')?['status']",
+              "apiStatus": "@actions('Validate_leagues')?['status']",
+              "apiStatusCode": "@actions('Validate_leagues')?['outputs']?['statusCode']"
+            }
+          },
+          "Email_outcome": {
+            "type": "ApiConnection",
+            "runAfter": {"Record_outcome": ["Succeeded"]},
+            "inputs": {
+              "host": {"connection": {"name": "@parameters('$connections')['office365']['connectionId']"}},
+              "method": "post",
+              "path": "/v2/Mail",
+              "body": {
+                "To": "@parameters('recipient')",
+                "Subject": "@concat('Fantasy Lab validation: ', outputs('Record_outcome')?['apiStatus'])",
+                "Body": "@concat('Run ', workflow().run.name, '<br>UTC: ', outputs('Record_outcome')?['recordedAt'], '<br>Key Vault: ', outputs('Record_outcome')?['vaultStatus'], '<br>API: ', outputs('Record_outcome')?['apiStatus'], '<br>HTTP: ', string(outputs('Record_outcome')?['apiStatusCode']))"
+              }
+            }
+          },
+          "Mark_API_failure": {
+            "type": "If",
+            "runAfter": {"Email_outcome": ["Succeeded"]},
+            "expression": {"not": {"equals": ["@actions('Validate_leagues')?['status']", "Succeeded"]}},
+            "actions": {
+              "Fail_run": {"type": "Terminate", "inputs": {"runStatus": "Failed",
+                "runError": {"code": "ValidationFailed", "message": "Check Record_outcome for the failed action."}}}
+            },
+            "else": {"actions": {}}
+          }
+        },
+        "outputs": {}
+      },
+      "parameters": {
+        "vaultUri": {"value": "[parameters('vaultUri')]"},
+        "apiHost": {"value": "[parameters('apiHost')]"},
+        "recipient": {"value": "[parameters('recipient')]"},
+        "$connections": {"value": {"office365": {
+          "connectionId": "[parameters('outlookConnection')]",
+          "connectionName": "[last(split(parameters('outlookConnection'), '/'))]",
+          "id": "[subscriptionResourceId('Microsoft.Web/locations/managedApis', parameters('location'), 'office365')]"
+        }}}
+      }
+    }
+  }],
+  "outputs": {
+    "workflowPrincipal": {"type": "string", "value": "[reference(resourceId('Microsoft.Logic/workflows', parameters('workflowName')), '2019-05-01', 'Full').identity.principalId]"}
+  }
+}

@@ -1,0 +1,373 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location": {
+      "type": "string"
+    },
+    "insightsId": {
+      "type": "string"
+    },
+    "tableServiceId": {
+      "type": "string"
+    },
+    "vaultId": {
+      "type": "string"
+    },
+    "workflowId": {
+      "type": "string"
+    }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Portal/dashboards",
+      "apiVersion": "2020-09-01-preview",
+      "name": "FinalProject-LoganPranger",
+      "location": "[parameters('location')]",
+      "tags": {
+        "hidden-title": "FinalProject-LoganPranger"
+      },
+      "properties": {
+        "lenses": [
+          {
+            "order": 0,
+            "parts": [
+              {
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "colSpan": 4,
+                  "rowSpan": 3
+                },
+                "metadata": {
+                  "type": "Extension/HubsExtension/PartType/MonitorChartPart",
+                  "filters": {
+                    "MsPortalFx_TimeRange": {
+                      "model": { "format": "local", "granularity": "auto", "relative": "24h" }
+                    }
+                  },
+                  "inputs": [
+                    {
+                      "name": "options",
+                      "isOptional": true,
+                      "value": {
+                        "chart": {
+                          "title": "API Requests vs Failed",
+                          "titleKind": 2,
+                          "visualization": { "chartType": 2 },
+                          "metrics": [
+                            {
+                              "name": "requests/count",
+                              "namespace": "microsoft.insights/components",
+                              "aggregationType": 7,
+                              "resourceMetadata": { "id": "[parameters('insightsId')]" }
+                            },
+                            {
+                              "name": "requests/failed",
+                              "namespace": "microsoft.insights/components",
+                              "aggregationType": 7,
+                              "resourceMetadata": { "id": "[parameters('insightsId')]" }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    { "name": "sharedTimeRange", "isOptional": true }
+                  ]
+                }
+              },
+              {
+                "position": {
+                  "x": 4,
+                  "y": 0,
+                  "colSpan": 4,
+                  "rowSpan": 3
+                },
+                "metadata": {
+                  "type": "Extension/Microsoft_OperationsManagementSuite_Workspace/PartType/LogsDashboardPart",
+                  "inputs": [
+                    { "name": "resourceTypeMode", "isOptional": true },
+                    { "name": "ComponentId", "isOptional": true },
+                    { "name": "Scope", "isOptional": true, "value": { "resourceIds": ["[parameters('insightsId')]"] } },
+                    { "name": "PartId", "isOptional": true, "value": "[guid(parameters('insightsId'), 'http-status-pie')]" },
+                    { "name": "Version", "isOptional": true, "value": "2.0" },
+                    { "name": "TimeRange", "isOptional": true, "value": "P1D" },
+                    { "name": "DashboardId", "isOptional": true },
+                    { "name": "DraftRequestParameters", "isOptional": true },
+                    {
+                      "name": "Query",
+                      "isOptional": true,
+                      "value": "requests\n| summarize total=count() by bin(timestamp, 1h), resultCode\n| render columnchart with (title=\"HTTP Status Breakdown\")"
+                    },
+                    { "name": "ControlType", "isOptional": true, "value": "FrameControlChart" },
+                    { "name": "SpecificChart", "isOptional": true, "value": "StackedColumn" },
+                    { "name": "PartTitle", "isOptional": true, "value": "HTTP Status Breakdown" },
+                    {
+                      "name": "Dimensions",
+                      "isOptional": true,
+                      "value": {
+                        "aggregation": "Sum",
+                        "splitBy": [
+                          { "name": "resultCode", "type": "string" }
+                        ],
+                        "xAxis": { "name": "timestamp", "type": "datetime" },
+                        "yAxis": [
+                          { "name": "total", "type": "long" }
+                        ]
+                      }
+                    },
+                    {
+                      "name": "LegendOptions",
+                      "isOptional": true,
+                      "value": { "isEnabled": true, "position": "Bottom" }
+                    },
+                    { "name": "IsQueryContainTimeRange", "isOptional": true, "value": false }
+                  ]
+                }
+              },
+              {
+                "position": {
+                  "x": 8,
+                  "y": 0,
+                  "colSpan": 4,
+                  "rowSpan": 3
+                },
+                "metadata": {
+                  "type": "Extension/Microsoft_OperationsManagementSuite_Workspace/PartType/LogsDashboardPart",
+                  "inputs": [
+                    { "name": "resourceTypeMode", "isOptional": true },
+                    { "name": "ComponentId", "isOptional": true },
+                    { "name": "Scope", "isOptional": true, "value": { "resourceIds": ["[parameters('insightsId')]"] } },
+                    { "name": "PartId", "isOptional": true, "value": "[guid(parameters('insightsId'), 'dependency-targets')]" },
+                    { "name": "Version", "isOptional": true, "value": "2.0" },
+                    { "name": "TimeRange", "isOptional": true, "value": "P1D" },
+                    { "name": "DashboardId", "isOptional": true },
+                    { "name": "DraftRequestParameters", "isOptional": true },
+                    {
+                      "name": "Query",
+                      "isOptional": true,
+                      "value": "dependencies\n| summarize calls=count() by bin(timestamp, 1h), target\n| render columnchart with (title=\"Outbound Dependencies\")"
+                    },
+                    { "name": "ControlType", "isOptional": true, "value": "FrameControlChart" },
+                    { "name": "SpecificChart", "isOptional": true, "value": "StackedColumn" },
+                    { "name": "PartTitle", "isOptional": true, "value": "Outbound Dependencies (Vault, Storage, Sleeper)" },
+                    {
+                      "name": "Dimensions",
+                      "isOptional": true,
+                      "value": {
+                        "aggregation": "Sum",
+                        "splitBy": [
+                          { "name": "target", "type": "string" }
+                        ],
+                        "xAxis": { "name": "timestamp", "type": "datetime" },
+                        "yAxis": [
+                          { "name": "calls", "type": "long" }
+                        ]
+                      }
+                    },
+                    {
+                      "name": "LegendOptions",
+                      "isOptional": true,
+                      "value": { "isEnabled": true, "position": "Bottom" }
+                    },
+                    { "name": "IsQueryContainTimeRange", "isOptional": true, "value": false }
+                  ]
+                }
+              },
+              {
+                "position": {
+                  "x": 0,
+                  "y": 3,
+                  "colSpan": 6,
+                  "rowSpan": 3
+                },
+                "metadata": {
+                  "type": "Extension/HubsExtension/PartType/MonitorChartPart",
+                  "filters": {
+                    "MsPortalFx_TimeRange": {
+                      "model": { "format": "local", "granularity": "auto", "relative": "24h" }
+                    }
+                  },
+                  "inputs": [
+                    {
+                      "name": "options",
+                      "isOptional": true,
+                      "value": {
+                        "chart": {
+                          "title": "API Response Time vs Dependency Latency (ms)",
+                          "titleKind": 2,
+                          "visualization": { "chartType": 1 },
+                          "metrics": [
+                            {
+                              "name": "requests/duration",
+                              "namespace": "microsoft.insights/components",
+                              "aggregationType": 4,
+                              "resourceMetadata": { "id": "[parameters('insightsId')]" }
+                            },
+                            {
+                              "name": "dependencies/duration",
+                              "namespace": "microsoft.insights/components",
+                              "aggregationType": 4,
+                              "resourceMetadata": { "id": "[parameters('insightsId')]" }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    { "name": "sharedTimeRange", "isOptional": true }
+                  ]
+                }
+              },
+              {
+                "position": {
+                  "x": 6,
+                  "y": 3,
+                  "colSpan": 6,
+                  "rowSpan": 3
+                },
+                "metadata": {
+                  "type": "Extension/Microsoft_Azure_Monitoring/PartType/MetricsChartPart",
+                  "inputs": [
+                    {
+                      "name": "queryInputs",
+                      "value": {
+                        "id": "[parameters('tableServiceId')]",
+                        "timespan": { "duration": "P1D" },
+                        "chartType": 0,
+                        "metrics": [
+                          {
+                            "name": "Transactions",
+                            "resourceId": "[parameters('tableServiceId')]"
+                          },
+                          {
+                            "name": "SuccessE2ELatency",
+                            "resourceId": "[parameters('tableServiceId')]"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "settings": {
+                    "content": {
+                      "title": "Table Storage | Transactions & Latency (ms)"
+                    }
+                  }
+                }
+              },
+              {
+                "position": {
+                  "x": 0,
+                  "y": 6,
+                  "colSpan": 4,
+                  "rowSpan": 3
+                },
+                "metadata": {
+                  "type": "Extension/Microsoft_Azure_Monitoring/PartType/MetricsChartPart",
+                  "inputs": [
+                    {
+                      "name": "queryInputs",
+                      "value": {
+                        "id": "[parameters('vaultId')]",
+                        "timespan": { "duration": "P1D" },
+                        "chartType": 0,
+                        "metrics": [
+                          {
+                            "name": "ServiceApiHit",
+                            "resourceId": "[parameters('vaultId')]"
+                          },
+                          {
+                            "name": "ServiceApiLatency",
+                            "resourceId": "[parameters('vaultId')]"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "settings": {
+                    "content": {
+                      "title": "Key Vault | API Hits & Latency (ms)"
+                    }
+                  }
+                }
+              },
+              {
+                "position": {
+                  "x": 4,
+                  "y": 6,
+                  "colSpan": 4,
+                  "rowSpan": 3
+                },
+                "metadata": {
+                  "type": "Extension/Microsoft_Azure_Monitoring/PartType/MetricsChartPart",
+                  "inputs": [
+                    {
+                      "name": "queryInputs",
+                      "value": {
+                        "id": "[parameters('workflowId')]",
+                        "timespan": { "duration": "P1D" },
+                        "chartType": 1,
+                        "metrics": [
+                          {
+                            "name": "RunsSucceeded",
+                            "resourceId": "[parameters('workflowId')]"
+                          },
+                          {
+                            "name": "RunsFailed",
+                            "resourceId": "[parameters('workflowId')]"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "settings": {
+                    "content": {
+                      "title": "Logic App | Validation Runs (Succeeded vs Failed)"
+                    }
+                  }
+                }
+              },
+              {
+                "position": {
+                  "x": 8,
+                  "y": 6,
+                  "colSpan": 4,
+                  "rowSpan": 3
+                },
+                "metadata": {
+                  "type": "Extension/Microsoft_OperationsManagementSuite_Workspace/PartType/LogsDashboardPart",
+                  "inputs": [
+                    { "name": "resourceTypeMode", "isOptional": true },
+                    { "name": "ComponentId", "isOptional": true },
+                    { "name": "Scope", "isOptional": true, "value": { "resourceIds": ["[parameters('insightsId')]"] } },
+                    { "name": "PartId", "isOptional": true, "value": "[guid(parameters('insightsId'), 'validation-events')]" },
+                    { "name": "Version", "isOptional": true, "value": "2.0" },
+                    { "name": "TimeRange", "isOptional": true, "value": "P1D" },
+                    { "name": "DashboardId", "isOptional": true },
+                    { "name": "DraftRequestParameters", "isOptional": true },
+                    {
+                      "name": "Query",
+                      "isOptional": true,
+                      "value": "customEvents\n| where name == \"LeagueValidationCompleted\"\n| summarize validationRuns=count(), recordsChanged=sum(toint(customDimensions.updatedCount)) by bin(timestamp, 1h)\n| render timechart with (title=\"LeagueValidationCompleted Events\")"
+                    },
+                    { "name": "ControlType", "isOptional": true, "value": "FrameControlChart" },
+                    { "name": "SpecificChart", "isOptional": true, "value": "TimeChart" },
+                    { "name": "PartTitle", "isOptional": true, "value": "Custom Event: LeagueValidationCompleted" },
+                    {
+                      "name": "LegendOptions",
+                      "isOptional": true,
+                      "value": { "isEnabled": true, "position": "Bottom" }
+                    },
+                    { "name": "IsQueryContainTimeRange", "isOptional": true, "value": false }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "metadata": {
+          "model": {}
+        }
+      }
+    }
+  ]
+}

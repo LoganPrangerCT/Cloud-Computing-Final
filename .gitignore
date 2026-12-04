@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.python_packages/
+.pytest_cache/
+local.settings.json
+.env*
+deploy/*.zip
+/timeline/private/
+.DS_Store
+Thumbs.db

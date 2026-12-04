@@ -1,0 +1,111 @@
+{
+  "league": "Demo League",
+  "format": {
+    "QB": 1,
+    "RB": 2,
+    "WR": 2,
+    "TE": 1,
+    "FLEX": 1
+  },
+  "teams": [
+    {
+      "team_name": "Demo North",
+      "owner": "Demo North",
+      "roster": [
+        {
+          "name": "Josh Allen",
+          "position": "QB",
+          "team": ""
+        },
+        {
+          "name": "Jahmyr Gibbs",
+          "position": "RB",
+          "team": ""
+        },
+        {
+          "name": "Jonathan Taylor",
+          "position": "RB",
+          "team": ""
+        },
+        {
+          "name": "CeeDee Lamb",
+          "position": "WR",
+          "team": ""
+        },
+        {
+          "name": "Justin Jefferson",
+          "position": "WR",
+          "team": ""
+        },
+        {
+          "name": "Brock Bowers",
+          "position": "TE",
+          "team": ""
+        },
+        {
+          "name": "Drake London",
+          "position": "WR",
+          "team": ""
+        }
+      ],
+      "picks": [
+        {
+          "overallPick": 1,
+          "round": 1,
+          "playerName": "Josh Allen",
+          "position": "QB"
+        }
+      ]
+    },
+    {
+      "team_name": "Demo South",
+      "owner": "Demo South",
+      "roster": [
+        {
+          "name": "Lamar Jackson",
+          "position": "QB",
+          "team": ""
+        },
+        {
+          "name": "Saquon Barkley",
+          "position": "RB",
+          "team": ""
+        },
+        {
+          "name": "Kenneth Walker",
+          "position": "RB",
+          "team": ""
+        },
+        {
+          "name": "Ja'Marr Chase",
+          "position": "WR",
+          "team": ""
+        },
+        {
+          "name": "Puka Nacua",
+          "position": "WR",
+          "team": ""
+        },
+        {
+          "name": "Trey McBride",
+          "position": "TE",
+          "team": ""
+        },
+        {
+          "name": "Amon-Ra St. Brown",
+          "position": "WR",
+          "team": ""
+        }
+      ],
+      "picks": [
+        {
+          "overallPick": 2,
+          "round": 1,
+          "playerName": "Lamar Jackson",
+          "position": "QB"
+        }
+      ]
+    }
+  ],
+  "season": 2026
+}
